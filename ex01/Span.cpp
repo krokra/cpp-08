@@ -1,6 +1,6 @@
 #include "Span.hpp"
 
-Span::Span() : _vec(NULL), _n(0) {
+Span::Span() : _vec(0), _n(0) {
     std::cout << "Span default constructor called" << std::endl;
 }
 
@@ -16,7 +16,8 @@ Span::Span(const Span& other) {
 Span& Span::operator=(const Span& other) {
     std::cout << "Span copy assignment operator called" << std::endl;
     if (this != &other) {
-        // Copy attributes here
+        this->_vec = other._vec;
+		this->_n = other._n;
     }
     return *this;
 }
@@ -40,11 +41,21 @@ void Span::addNumber(std::vector<int>::iterator start, std::vector<int>::iterato
 int Span::longestSpan() {
 	if (_vec.size() < 2)
 		throw SpanNotFoundException();
-	
+	std::vector<int>sortedV = _vec;
+	std::sort(sortedV.begin(), sortedV.end());
+	return (sortedV.back() - sortedV.front());
 }
 
 int Span::shortestSpan() {
 	if (_vec.size() < 2)
 		throw SpanNotFoundException();
-	
+	std::vector<int>sortedV = _vec;
+	std::sort(sortedV.begin(), sortedV.end());
+	int minSpan = sortedV[1] - sortedV[0];
+	for (size_t i = 1; i < sortedV.size() - 1; i++) {
+		int span = sortedV[i + 1] - sortedV[i];
+		if (span < minSpan)
+			minSpan = span;
+	}
+	return minSpan;
 }
